@@ -21,3 +21,15 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage   # тайлан: targ
 ```
 
 Дэлгэрэнгүйг лабораторийн удирдамжаас харна уу.
+
+## Локал шалгалтын үр дүн
+
+`results/` хавтас дахь текст лог болон JaCoCo CSV нь шалгалтын эхлэл болон зассан хувилбарын нотолгоо болно.
+
+| Үе шат | Тест | Хамралт | Үр дүн |
+|--------|------|---------|--------|
+| Эхлэл (`mvn-verify-start.txt`, `jacoco-start.csv`) | 8 амжилттай | Мөр 18/18 (100%) | `BUILD SUCCESS` |
+| Заагийн тест, засвараас өмнө (`mvn-test-red.txt`) | 25, 4 унасан | — | 5/6, 64/65 насны зааг болон weekend нэмэгдлийг илрүүлсэн |
+| Зассан (`mvn-verify-fixed.txt`, `jacoco-fixed.csv`) | 25 амжилттай | Мөр 18/18 (100%); салбар 16/16 (100%) | `BUILD SUCCESS` |
+
+PIT-ийн эхний болон зассан хувилбарын оролдлогын лог (`pit-start.txt`, `pit-fixed.txt`) `BUILD FAILURE` гэж төгссөн. PIT plugin-ийг татах үед Maven local repository болох `/home/nursultan/.m2/repository` бичих боломжгүй байсан тул мутацийн тоо, score гараагүй. Энэ нь PIT амжилттай ажилласан гэсэн нотолгоо биш.
